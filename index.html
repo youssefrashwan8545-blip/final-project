@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد الأمواج الذكي - لوحة التحكم</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏄 مولد الأمواج الذكي</h1>
+            <div class="ip-input">
+                <label>عنوان IP لـ ESP32:</label>
+                <input type="text" id="ipInput" placeholder="192.168.1.100" value="192.168.1.100">
+                <button onclick="connectWS()">ربط</button>
+            </div>
+            <div id="status" class="status">غير متصل</div>
+        </header>
+
+        <div class="metrics">
+            <div class="metric">
+                <h3>الجهد (فولت)</h3>
+                <div class="gauge" id="voltageGauge">0 V</div>
+            </div>
+            <div class="metric">
+                <h3>التيار (أمبير)</h3>
+                <div class="gauge" id="currentGauge">0 A</div>
+            </div>
+            <div class="metric">
+                <h3>الطاقة (وات)</h3>
+                <div class="gauge" id="powerGauge">0 W</div>
+            </div>
+            <div class="metric">
+                <h3>نسبة البطارية (%)</h3>
+                <div class="gauge" id="batteryGauge">0%</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="powerChart"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
